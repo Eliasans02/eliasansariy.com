@@ -1,0 +1,7 @@
+{
+  "tool_name": "Bash",
+  "tool_input_preview": "{\"command\":\"mkdir -p /tmp/ingest-test/ingest /tmp/ingest-test/src/content/blog && cp ~/eliasansariy.com/ingest/linkedin.py /tmp/ingest-test/ingest/ && cat > /tmp/ingest-test/Shares.csv <<'EOF'\\nDate,S...",
+  "error": "Exit code 1\nwrote 2 posts, skipped 0 already imported -> /private/tmp/ingest-test/src/content/blog\nwrote 0 posts, skipped 2 already imported -> /private/tmp/ingest-test/src/content/blog\n(eval):9: == not found",
+  "timestamp": "2026-07-07T14:13:50.982Z",
+  "retry_count": 1
+}

@@ -1,0 +1,35 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+---
+
+<Base>
+  <p>
+    Robotics &amp; mechatronics student in Almaty. I build things — campus apps,
+    smart glasses, road-defect detection — and write about it here, in Russian
+    and English. This site is the permanent home for everything I publish.
+  </p>
+
+  <h2>Posts</h2>
+  <ul class="posts">
+    {
+      posts.map((post) => (
+        <li>
+          <span class="meta">{post.data.date.toISOString().slice(0, 10)}</span>
+          <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+          <span class="lang-tag">{post.data.lang}</span>
+        </li>
+      ))
+    }
+  </ul>
+</Base>
+
+<style>
+  .posts { list-style: none; padding: 0; }
+  .posts li { margin-bottom: 0.6rem; }
+  .posts .meta { margin-right: 0.5rem; font-variant-numeric: tabular-nums; }
+</style>
